@@ -1,1 +1,1 @@
-ba7f8b71fabba15da9abdb024d1714c288d1015e024046b85ead32132b474773 *WindowsCleanerSetup-1.0.3.exe
+27e6a57485639f18d8c2c736c5e87431ae087926ff5be64155cad59f93ef23ac *WindowsCleanerSetup-1.0.4.exe
