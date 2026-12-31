@@ -1,23 +1,23 @@
 {
   "schema": 1,
-  "version": "1.0.3",
-  "publishedAt": "2026-12-31T01:00:00Z",
-  "notes": "优化在线升级机制，更新检测与下载更稳定。",
+  "version": "1.0.4",
+  "publishedAt": "2026-12-31T14:05:00Z",
+  "notes": "修复安装后快捷方式图标缺失、关闭窗口后托盘图标不显示的问题。",
   "updater": {
     "urls": [
-      "https://api.gitcode.com/api/v5/repos/maphc/windowscleaner/raw/update/v1.0.3/WindowsCleaner.exe?ref=main",
-      "https://maphc.github.io/windowscleaner/update/v1.0.3/WindowsCleaner.exe"
+      "https://api.gitcode.com/api/v5/repos/maphc/windowscleaner/raw/update/v1.0.4/WindowsCleaner.exe?ref=main",
+      "https://maphc.github.io/windowscleaner/update/v1.0.4/WindowsCleaner.exe"
     ],
-    "size": 9675855,
-    "sha256": "6b261c4cdbfa4e0752596af54d24c3122a28b70c14b1d14e4929cc9783d0e4e5"
+    "size": 9677384,
+    "sha256": "6cab89d94451bb561611d573abc71b98cae00c47db30cf10668de49c50956aca"
   },
   "installer": {
     "urls": [
-      "download/WindowsCleanerSetup-1.0.3.exe",
-      "https://api.gitcode.com/api/v5/repos/maphc/windowscleaner/raw/download/WindowsCleanerSetup-1.0.3.exe?ref=main",
-      "https://maphc.github.io/windowscleaner/download/WindowsCleanerSetup-1.0.3.exe"
+      "download/WindowsCleanerSetup-1.0.4.exe",
+      "https://api.gitcode.com/api/v5/repos/maphc/windowscleaner/raw/download/WindowsCleanerSetup-1.0.4.exe?ref=main",
+      "https://maphc.github.io/windowscleaner/download/WindowsCleanerSetup-1.0.4.exe"
     ],
-    "size": 3012839,
-    "sha256": "ba7f8b71fabba15da9abdb024d1714c288d1015e024046b85ead32132b474773"
+    "size": 3013130,
+    "sha256": "27e6a57485639f18d8c2c736c5e87431ae087926ff5be64155cad59f93ef23ac"
   }
 }
