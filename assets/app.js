@@ -4,10 +4,10 @@
 
   // 下列值仅作清单加载失败时的兜底；正式发版只需更新 update/latest.json。
   var CONFIG = {
-    version: '1.0.3',
-    tag: 'v1.0.3',
-    sizeBytes: 3012839,
-    setupExe: 'download/WindowsCleanerSetup-1.0.3.exe',
+    version: '1.0.4',
+    tag: 'v1.0.4',
+    sizeBytes: 3013130,
+    setupExe: 'download/WindowsCleanerSetup-1.0.4.exe',
     manifestUrl: 'update/latest.json'
   };
 
@@ -231,6 +231,8 @@
   };
 
   var lang = 'zh';
+  var LANG_KEY = 'wc-site-lang-v2';
+  var OLD_LANG_KEY = 'wc-site-lang';
   var currentView = 'clean';
   var nodes = Array.prototype.slice.call(document.querySelectorAll('[data-i18n]'));
   // 记录中文原文，切回中文时精确还原，无需维护两份字典
@@ -286,7 +288,7 @@
     box.innerHTML = (MOCK[lang] && MOCK[lang][currentView]) || '';
   }
 
-  function setLang(next) {
+  function setLang(next, persist) {
     lang = next === 'en' ? 'en' : 'zh';
     document.documentElement.lang = lang === 'zh' ? 'zh-CN' : 'en';
     nodes.forEach(function (el) {
@@ -307,7 +309,85 @@
     });
     applyDownloadLinks();
     renderMock();
-    try { localStorage.setItem('wc-site-lang', lang); } catch (e) {}
+    if (persist !== false) {
+      try { localStorage.setItem(LANG_KEY, lang); } catch (e) {}
+    }
+  }
+
+  function readStoredLang() {
+    try {
+      var value = localStorage.getItem(LANG_KEY);
+      if (value === 'zh' || value === 'en') return value;
+      // 旧版会把自动默认语言也写进缓存；只迁移明确的英文选择，避免旧的中文默认锁死海外用户
+      if (localStorage.getItem(OLD_LANG_KEY) === 'en') {
+        localStorage.setItem(LANG_KEY, 'en');
+        return 'en';
+      }
+    } catch (e) {}
+    return null;
+  }
+
+  function navigatorFallbackLang() {
+    return (navigator.language || '').toLowerCase().indexOf('zh') === 0 ? 'zh' : 'en';
+  }
+
+  // 首次访问按出口 IP 判断：中国（含港澳台）中文，其他地区英文；失败时回退浏览器语言
+  // 优先级：?lang= 参数 > localStorage 手动选择 > IP 自动判断 > navigator.language
+  function langFromCountry(cc) {
+    return ['CN', 'HK', 'MO', 'TW'].indexOf(String(cc || '').toUpperCase()) >= 0 ? 'zh' : 'en';
+  }
+  function detectDefaultLang(done) {
+    var finished = false;
+    var totalTimer = setTimeout(function () { finish(navigatorFallbackLang()); }, 2200);
+    function finish(next) {
+      if (finished) return;
+      finished = true;
+      clearTimeout(totalTimer);
+      done(next === 'zh' ? 'zh' : 'en');
+    }
+    if (!window.fetch) { finish(navigatorFallbackLang()); return; }
+
+    function request(url, parse, next) {
+      var ctl = null;
+      var timer = setTimeout(function () {
+        if (ctl) { try { ctl.abort(); } catch (e) {} }
+        next();
+      }, 1200);
+      try {
+        var opts = { cache: 'no-store' };
+        if (window.AbortController) { ctl = new AbortController(); opts.signal = ctl.signal; }
+        window.fetch(url + (url.indexOf('?') === -1 ? '?' : '&') + 't=' + Date.now(), opts)
+          .then(function (r) { return r.ok ? r.text() : ''; })
+          .then(function (text) {
+            clearTimeout(timer);
+            var cc = parse(text || '');
+            if (cc) finish(langFromCountry(cc));
+            else next();
+          })
+          .catch(function () { clearTimeout(timer); next(); });
+      } catch (e) { clearTimeout(timer); next(); }
+    }
+    function readTrace(url, next) {
+      request(url, function (text) {
+        var m = /(?:^|\n)loc=([A-Za-z]{2})/.exec(text);
+        return m ? m[1] : '';
+      }, next);
+    }
+    function readIpJson(url, key, next) {
+      request(url, function (text) {
+        try { return JSON.parse(text)[key] || ''; } catch (e) { return ''; }
+      }, next);
+    }
+    // 1) Cloudflare Pages 同源 trace（部署在 Cloudflare 时最快、零第三方依赖）
+    // 2) GitHub Pages 没有 /cdn-cgi/trace，改用带 CORS 的公开 IP 地区接口，
+    //    否则海外/国内访问者会被浏览器语言带偏（例如国内英文系统默认显示英文）
+    readTrace('/cdn-cgi/trace', function () {
+      readIpJson('https://ipwho.is/', 'country_code', function () {
+        readIpJson('https://ipinfo.io/json', 'country', function () {
+          finish(navigatorFallbackLang());
+        });
+      });
+    });
   }
 
   function initRail() {
@@ -325,8 +405,12 @@
   }
 
   function init() {
+    var langPinned = false;
     document.querySelectorAll('.lang-btn').forEach(function (b) {
-      b.addEventListener('click', function () { setLang(b.getAttribute('data-lang')); });
+      b.addEventListener('click', function () {
+        langPinned = true;
+        setLang(b.getAttribute('data-lang'));
+      });
     });
     document.querySelectorAll('.mock-tab, .mock-side-foot').forEach(function (b) {
       b.addEventListener('click', function () {
@@ -340,16 +424,29 @@
 
     var query = null;
     try { query = new URLSearchParams(window.location.search).get('lang'); } catch (e) {}
-    var saved = query || 'zh';
-    if (!query) {
-      try { saved = localStorage.getItem('wc-site-lang') || 'zh'; } catch (e) {}
+    if (query === 'zh' || query === 'en') {
+      setLang(query);
+      loadManifest();
+      initRail();
+      return;
     }
-    if (saved !== 'zh' && saved !== 'en') {
-      saved = (navigator.language || '').toLowerCase().indexOf('zh') === 0 ? 'zh' : 'en';
+    var saved = readStoredLang();
+    if (saved) {
+      setLang(saved, false);
+      loadManifest();
+      initRail();
+      return;
     }
-    setLang(saved);
+    // 首次访问先隐藏，等地区判断完成再显示，避免海外用户看到中文闪屏
+    var root = document.documentElement;
+    root.style.visibility = 'hidden';
+    setLang('zh', false);
     loadManifest();
     initRail();
+    detectDefaultLang(function (next) {
+      if (!langPinned) setLang(next, false);
+      root.style.visibility = '';
+    });
   }
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
