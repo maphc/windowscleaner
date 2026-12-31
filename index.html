@@ -1,0 +1,309 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="WindowsCleaner — 轻量、可回滚的 Windows 系统清理与磁盘诊断软件。看得准、删得稳、不越界，保护你的每一份重要数据。">
+  <meta name="theme-color" content="#0a0f1a">
+  <title>WindowsCleaner — 把 C 盘空间还给你，只删该删的</title>
+  <link rel="icon" type="image/png" href="assets/icon.png">
+  <link rel="stylesheet" href="assets/style.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "WindowsCleaner",
+    "applicationCategory": "UtilitiesApplication",
+    "applicationSubCategory": "SystemCleaner",
+    "operatingSystem": "Windows 10, Windows 11",
+    "softwareVersion": "1.0.3",
+    "downloadUrl": "download/WindowsCleanerSetup-1.0.3.exe",
+    "description": "轻量、可回滚的 Windows 系统清理与磁盘诊断软件，支持隔离回滚、白名单与规则化安全清理。",
+    "image": "assets/icon.png"
+  }
+  </script>
+</head>
+<body>
+  <div class="glow" aria-hidden="true"></div>
+
+  <header class="topbar" id="bar">
+    <div class="wrap topbar-in">
+      <a class="brand" href="#top" aria-label="WindowsCleaner">
+        <img src="assets/icon.png" alt="" width="34" height="34">
+        <span>WindowsCleaner</span>
+      </a>
+      <nav class="nav" aria-label="主导航">
+        <a href="#why" data-i18n="navWhy">为什么选择</a>
+        <a href="#features" data-i18n="navFeatures">功能</a>
+        <a href="#safety" data-i18n="navSafety">安全与隐私</a>
+        <a href="#interface" data-i18n="navInterface">界面</a>
+        <a href="#download" data-i18n="navDownload">下载</a>
+      </nav>
+      <div class="top-actions">
+        <div class="langs" role="group" aria-label="Language">
+          <button type="button" class="lang-btn active" data-lang="zh" lang="zh-CN">中文</button>
+          <button type="button" class="lang-btn" data-lang="en" lang="en">EN</button>
+        </div>
+        <a class="btn btn-sm btn-primary js-main-download" href="download/WindowsCleanerSetup-1.0.3.exe" data-i18n="navDownloadBtn">立即下载</a>
+      </div>
+    </div>
+  </header>
+
+  <nav class="rail" id="rail" aria-label="页面进度">
+    <a href="#top" data-sec="top"><span data-i18n="railTop">概览</span></a>
+    <a href="#why" data-sec="why"><span data-i18n="railWhy">理念</span></a>
+    <a href="#features" data-sec="features"><span data-i18n="railFeatures">功能</span></a>
+    <a href="#safety" data-sec="safety"><span data-i18n="railSafety">隐私</span></a>
+    <a href="#interface" data-sec="interface"><span data-i18n="railInterface">界面</span></a>
+    <a href="#download" data-sec="download"><span data-i18n="railDownload">下载</span></a>
+    <a href="#faq" data-sec="faq"><span data-i18n="railFaq">问答</span></a>
+  </nav>
+
+  <main>
+    <!-- HERO -->
+    <section class="hero" id="top">
+      <div class="wrap hero-in">
+        <div class="hero-copy">
+          <div class="eyebrow"><span class="dot"></span><span data-i18n="heroEyebrow">Windows 系统清理 · 轻量、安静、可回滚</span></div>
+          <h1 data-i18n="heroTitle">把 C 盘空间还给你，<br><em>只删该删的</em></h1>
+          <p class="lede" data-i18n="heroLede">不是又一款「一键优化」工具。先只读诊断，再逐项确认；删除前可预览，删除后进隔离区随时还原。看得准、删得稳、不越界。</p>
+          <div class="cta-row">
+            <a class="btn btn-primary btn-lg js-main-download" href="download/WindowsCleanerSetup-1.0.3.exe">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0 4.5-4.5M12 15l-4.5-4.5M4 18.5h16"/></svg>
+              <span id="hero-download-label" data-i18n="heroDownload">立即下载 WindowsCleaner</span>
+            </a>
+            <a class="btn btn-ghost btn-lg" href="#features" data-i18n="heroExplore">了解核心功能</a>
+          </div>
+          <p class="hero-meta"><span id="hero-ver">v1.0.3</span> · <span id="hero-size">2.9 MB</span> · <span data-i18n="heroMeta">一键安装 · 纯本地运行 · 自动更新</span></p>
+          <div class="metrics">
+            <div class="metric"><b>2.9 MB</b><span data-i18n="m1">轻量安装 · 无捆绑</span></div>
+            <div class="metric"><b>0</b><span data-i18n="m2">广告与捆绑</span></div>
+            <div class="metric"><b data-i18n="m3Val">30 天</b><span data-i18n="m3">系统临时文件保护期</span></div>
+            <div class="metric"><b>100%</b><span data-i18n="m4">删除可隔离回滚</span></div>
+          </div>
+        </div>
+
+        <div class="hero-visual" aria-hidden="true">
+          <div class="app-card">
+            <div class="app-card-top">
+              <span class="app-card-title"><img src="assets/icon.png" alt="" width="20" height="20"> WindowsCleaner</span>
+              <span class="app-card-tag" data-i18n="visualTag">只读诊断完成</span>
+            </div>
+            <div class="app-stat-row">
+              <div class="app-stat"><small data-i18n="visualC">系统盘可释放</small><b>12.4 GB</b><i class="bar"><s style="width:72%"></s></i></div>
+              <div class="app-stat"><small data-i18n="visualRules">命中安全规则</small><b>18</b><i class="bar alt"><s style="width:58%"></s></i></div>
+            </div>
+            <div class="app-list">
+              <div class="app-item"><span class="chk on"></span><span data-i18n="visualItem1">用户临时文件</span><b>4.28 GB</b><em data-i18n="visualLow">低风险</em></div>
+              <div class="app-item"><span class="chk on"></span><span data-i18n="visualItem2">Windows 临时文件（30 天前）</span><b>3.16 GB</b><em data-i18n="visualLow">低风险</em></div>
+              <div class="app-item"><span class="chk on"></span><span data-i18n="visualItem3">Edge 浏览器缓存</span><b>1.92 GB</b><em data-i18n="visualLow">低风险</em></div>
+              <div class="app-item"><span class="chk on"></span><span data-i18n="visualItem4">应用崩溃转储</span><b>842 MB</b><em data-i18n="visualLow">低风险</em></div>
+              <div class="app-item protected"><span class="chk lock"></span><span data-i18n="visualItem5">微信文件 / Foxmail 邮件</span><b>84.6 GB</b><em data-i18n="visualProtect">已保护</em></div>
+            </div>
+            <div class="app-card-foot"><span data-i18n="visualFoot">已选 4 项 · 预计释放 9.36 GB · 可移入隔离区还原</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- WHY -->
+    <section class="section" id="why">
+      <div class="wrap">
+        <div class="sec-head">
+          <span class="kicker" data-i18n="whyKicker">01 / 为什么选择 WindowsCleaner</span>
+          <h2 data-i18n="whyTitle">空间要释放，数据更要留住</h2>
+          <p data-i18n="whySub">真实磁盘排查里，最危险的不是清不干净，而是把用户数据当成缓存删掉。我们从规则设计上就划清了这条边界。</p>
+        </div>
+        <div class="why-grid">
+          <article class="why-card">
+            <div class="why-num">3.17 GB</div>
+            <h3 data-i18n="whyC1Title">名字像缓存，其实是程序本体</h3>
+            <p data-i18n="whyC1Body">WPS addons 这类目录看着像插件缓存，实际是已安装组件。按体积或名称盲删，会让办公软件功能缺失。</p>
+          </article>
+          <article class="why-card">
+            <div class="why-num">84 GB+</div>
+            <h3 data-i18n="whyC2Title">聊天与邮件，是资产不是垃圾</h3>
+            <p data-i18n="whyC2Body">微信附件、Foxmail 邮件、项目资料动辄几十 GB。软件如实展示占用，但把它们列为受保护数据，绝不纳入清理范围。</p>
+          </article>
+          <article class="why-card">
+            <div class="why-num">30 天</div>
+            <h3 data-i18n="whyC3Title">系统临时目录，默认只动旧文件</h3>
+            <p data-i18n="whyC3Body">系统临时目录可能残留浏览器临时会话与登录相关文件。默认只处理 30 天以前的内容，保护期也可按目录单独设置。</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- FEATURES -->
+    <section class="section alt" id="features">
+      <div class="wrap">
+        <div class="sec-head">
+          <span class="kicker" data-i18n="featKicker">02 / 核心功能</span>
+          <h2 data-i18n="featTitle">每一项能力，都围绕「放心使用」</h2>
+          <p data-i18n="featSub">从磁盘诊断、安全清理到重复文件与一键还原，全过程保留你的知情权与控制权。</p>
+        </div>
+        <div class="feat-grid">
+          <article class="feat-card">
+            <div class="ficon"><svg viewBox="0 0 24 24"><path d="M3 4h18v16H3zM3 9h18M9 9v11M14 13h4M14 16h3"/></svg></div>
+            <h3 data-i18n="f1Title">C 盘与全盘诊断</h3>
+            <p data-i18n="f1Body">按磁盘维度查看空间占用、文件分类与大文件分布，先看清「空间去哪了」，再决定动不动手。支持选择单个或多个磁盘扫描。</p>
+            <div class="tags"><span data-i18n="f1t1">分类统计</span><span data-i18n="f1t2">大文件定位</span><span data-i18n="f1t3">只读扫描</span></div>
+          </article>
+          <article class="feat-card">
+            <div class="ficon"><svg viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v5M14 11v5"/></svg></div>
+            <h3 data-i18n="f2Title">规则化安全清理</h3>
+            <p data-i18n="f2Body">只处理临时文件、浏览器缓存、崩溃转储等可由系统或应用自动再生的目录。每条规则写明「是什么 / 为什么能删 / 删后影响」，不勾不删。</p>
+            <div class="tags"><span data-i18n="f2t1">类别级统计</span><span data-i18n="f2t2">风险分级</span><span data-i18n="f2t3">逐项预览</span></div>
+          </article>
+          <article class="feat-card">
+            <div class="ficon"><svg viewBox="0 0 24 24"><path d="M12 3 4 6.5v5.2c0 4.9 3.4 8.6 8 9.3 4.6-.7 8-4.4 8-9.3V6.5L12 3Zm-3 9 2.2 2.2L15.5 10"/></svg></div>
+            <h3 data-i18n="f3Title">隔离区与一键回滚</h3>
+            <p data-i18n="f3Body">安全模式下文件先移入隔离区，每批保留原路径映射与操作记录。发现异常随时按批次还原，不是不可逆的彻底删除。</p>
+            <div class="tags"><span data-i18n="f3t1">原路径映射</span><span data-i18n="f3t2">按批还原</span><span data-i18n="f3t3">操作记录</span></div>
+          </article>
+          <article class="feat-card">
+            <div class="ficon"><svg viewBox="0 0 24 24"><path d="M8 4H4v4M16 4h4v4M8 20H4v-4M16 20h4v-4M9 9a3 3 0 1 0 6 0 3 3 0 0 0-6 0ZM5 18a4 4 0 0 1 8 0M11 18a4 4 0 0 1 8 0"/></svg></div>
+            <h3 data-i18n="f4Title">重复文件查找</h3>
+            <p data-i18n="f4Body">先按内容特征分组，再对候选文件逐字节比对，避免只凭文件名或大小误判。结果由你勾选，绝不自动替你删。</p>
+            <div class="tags"><span data-i18n="f4t1">精准比对</span><span data-i18n="f4t2">逐字节确认</span><span data-i18n="f4t3">手动勾选</span></div>
+          </article>
+          <article class="feat-card">
+            <div class="ficon"><svg viewBox="0 0 24 24"><path d="M13 2 4 14h7l-1 8 9-12h-7l1-8Z"/></svg></div>
+            <h3 data-i18n="f5Title">轻量纯净，随时可用</h3>
+            <p data-i18n="f5Body">安装包约 2.9 MB；不依赖额外运行库，内存占用低，支持系统托盘与单实例运行。</p>
+            <div class="tags"><span data-i18n="f5t1">轻量安装包</span><span data-i18n="f5t2">低内存占用</span><span data-i18n="f5t3">托盘常驻</span></div>
+          </article>
+          <article class="feat-card">
+            <div class="ficon"><svg viewBox="0 0 24 24"><path d="M12 4a8 8 0 1 0 7.7 10M20 4v5h-5M12 8v4l3 2"/></svg></div>
+            <h3 data-i18n="f6Title">自动更新</h3>
+            <p data-i18n="f6Body">新版本自动提示、一键完成，无需手动找安装包。</p>
+            <div class="tags"><span data-i18n="f6t1">自动检查更新</span><span data-i18n="f6t2">新版本提示</span><span data-i18n="f6t3">一键升级</span></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- SAFETY -->
+    <section class="section" id="safety">
+      <div class="wrap">
+        <div class="sec-head">
+          <span class="kicker" data-i18n="safeKicker">03 / 安全与隐私</span>
+          <h2 data-i18n="safeTitle">数据安全，是设计的前提</h2>
+          <p data-i18n="safeSub">清理工具的价值不只是腾出空间，更在于让你每一次点击都放心。</p>
+        </div>
+        <div class="safe-grid">
+          <div class="safe-col yes">
+            <h3><span class="badge ok">✓</span><span data-i18n="safeYes">始终为你做到</span></h3>
+            <ul>
+              <li data-i18n="sy1">白名单优先级最高：受保护的文件与目录始终跳过，绝不触碰</li>
+              <li data-i18n="sy2">系统临时目录默认只处理 30 天前内容，可按目录单独设置保护期</li>
+              <li data-i18n="sy3">扫描与清理口径一致，预览结果即实际处理结果</li>
+              <li data-i18n="sy4">只移入隔离区或逐文件处理，不整目录暴力删除</li>
+              <li data-i18n="sy5">全部计算在本机完成，不上传文件清单、不收集使用数据</li>
+            </ul>
+          </div>
+          <div class="safe-col no">
+            <h3><span class="badge no">×</span><span data-i18n="safeNo">明确不越界</span></h3>
+            <ul>
+              <li data-i18n="sn1">没有「一键清理」——每次都必须由你确认勾选项</li>
+              <li data-i18n="sn2">不把 .pyc / .pyo / __pycache__ 等工作产物当垃圾</li>
+              <li data-i18n="sn3">不做清理历史、空文件夹清理、占用排行与应用卸载</li>
+              <li data-i18n="sn4">不自动修改虚拟内存、系统设置或注册表</li>
+              <li data-i18n="sn5">不捆绑推广、不弹广告、不静默更改系统配置</li>
+            </ul>
+          </div>
+        </div>
+        <div class="safe-note" data-i18n="safeNote">提示：磁盘分析里看到的 Foxmail 邮件、微信文件、项目目录属于个人数据，程序只做展示，不会把它们列入清理规则。</div>
+      </div>
+    </section>
+
+    <!-- INTERFACE -->
+    <section class="section alt" id="interface">
+      <div class="wrap">
+        <div class="sec-head">
+          <span class="kicker" data-i18n="uiKicker">04 / 界面一览</span>
+          <h2 data-i18n="uiTitle">简单的界面，清楚的每一项</h2>
+          <p data-i18n="uiSub">与软件一致的侧栏与页面：点选即可预览空间总览、智能扫描、查重、隔离区与回收站。</p>
+        </div>
+        <div class="mock">
+          <div class="mock-side">
+            <div class="mock-brand">
+              <img src="assets/icon.png" alt="" width="22" height="22">
+              <div><b data-i18n="mockAppName">Windows 清理专家</b><small data-i18n="mockAppSub">磁盘清理工具</small></div>
+            </div>
+            <div class="mock-group" data-i18n="grpWorkspace">工作台</div>
+            <button type="button" class="mock-tab active" data-view="dash" data-i18n="tabDash">空间总览</button>
+            <button type="button" class="mock-tab" data-view="scan" data-i18n="tabScan">智能扫描</button>
+            <div class="mock-group" data-i18n="grpTools">工具</div>
+            <button type="button" class="mock-tab" data-view="dup" data-i18n="tabDup">重复文件查找</button>
+            <button type="button" class="mock-tab" data-view="quar" data-i18n="tabQuar">隔离区</button>
+            <button type="button" class="mock-tab" data-view="recycle" data-i18n="tabRecycle">回收站</button>
+            <button type="button" class="mock-side-foot" data-view="settings"><span>⚙</span><span data-i18n="tabSettings">设置</span><span>›</span></button>
+          </div>
+          <div class="mock-main">
+            <div class="mock-body" id="mock-view"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- DOWNLOAD -->
+    <section class="section download" id="download">
+      <div class="wrap">
+        <div class="dl-card">
+          <div class="dl-left">
+            <span class="kicker" data-i18n="dlKicker">05 / 立即开始</span>
+            <h2 data-i18n="dlTitle">下载 WindowsCleaner</h2>
+            <p data-i18n="dlSub">标准安装程序，一步完成，不依赖额外运行库。</p>
+            <div class="dl-buttons">
+              <a class="btn btn-primary btn-lg js-main-download" href="download/WindowsCleanerSetup-1.0.3.exe">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0 4.5-4.5M12 15l-4.5-4.5M4 18.5h16"/></svg>
+                <span id="dl-main-label" data-i18n="dlMain">立即下载</span>
+              </a>
+            </div>
+          </div>
+          <div class="dl-right">
+            <div class="dl-meta-row"><span data-i18n="dlVersion">当前版本</span><b id="dl-ver">v1.0.3</b></div>
+            <div class="dl-meta-row"><span data-i18n="dlSize">安装包大小</span><b id="dl-size">2.9 MB (3,012,839 bytes)</b></div>
+            <div class="dl-meta-row"><span data-i18n="dlSystem">适用系统</span><b data-i18n="dlSysVal">Windows 10 / 11 (x64)</b></div>
+            <div class="dl-meta-row"><span data-i18n="dlPrivacy">数据处理</span><b data-i18n="dlPrivacyVal">100% 本机完成</b></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="section alt" id="faq">
+      <div class="wrap">
+        <div class="sec-head">
+          <span class="kicker" data-i18n="faqKicker">06 / 常见问题</span>
+          <h2 data-i18n="faqTitle">下载之前，你可能想知道</h2>
+        </div>
+        <div class="faq-list">
+          <details><summary data-i18n="q1">这个工具安全吗？会不会误删？</summary><p data-i18n="a1">默认没有一键清理，所有勾选项由你确认；规则只覆盖临时文件、缓存、崩溃转储等可再生目录，并附风险说明。安全模式先把文件移入隔离区并保留原路径映射，发现异常可随时还原。</p></details>
+          <details><summary data-i18n="q2">为什么系统临时目录只清理 30 天以前的文件？</summary><p data-i18n="a2">实测中发现该目录可能残留浏览器临时会话与登录相关数据，按修改时间过滤能显著降低账号影响。30 天是默认保护期，你可以在「设置」里针对指定路径调整，或使用白名单彻底排除。</p></details>
+          <details><summary data-i18n="q3">微信文件、邮件、项目代码为什么没有被清理？</summary><p data-i18n="a3">它们属于个人数据，不是垃圾。磁盘分析会如实展示占用，帮助你定位空间去向，但不会把这些目录纳入清理规则；受保护目录与白名单始终优先于清理规则。</p></details>
+          <details><summary data-i18n="q4">提供安装程序吗？会不会捆绑软件？</summary><p data-i18n="a4">提供标准安装程序，不依赖额外运行库。磁盘诊断、安全清理、查重与隔离回滚开箱即用，无广告、无捆绑、无后台上传。</p></details>
+          <details><summary data-i18n="q5">运行它会影响系统或已安装的软件吗？</summary><p data-i18n="a5">不会修改系统设置、注册表或虚拟内存，也不会卸载任何软件。清理只针对可再生临时文件与缓存，且在安全模式下可随时还原。</p></details>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap foot-in">
+      <div class="foot-brand"><img src="assets/icon.png" alt="" width="26" height="26"><span>WindowsCleaner</span></div>
+      <p data-i18n="footText">轻量、可回滚的 Windows 本地清理与磁盘诊断软件。</p>
+      <div class="foot-links">
+        <a href="#features" data-i18n="navFeatures">功能</a>
+        <a href="#safety" data-i18n="navSafety">安全与隐私</a>
+        <a href="#download" data-i18n="navDownload">下载</a>
+        <a href="#faq" data-i18n="footFaq">常见问题</a>
+      </div>
+    </div>
+    <div class="wrap foot-copy">© 2026 WindowsCleaner. <span data-i18n="footRights">保留所有权利。</span></div>
+  </footer>
+
+  <script src="assets/app.js"></script>
+</body>
+</html>
